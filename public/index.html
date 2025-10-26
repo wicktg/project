@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="dark.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Library Management System</h1>
+            <p class="subtitle">Class 12 Computer Science Project</p>
+        </header>
+
+        <nav class="nav-buttons">
+            <button class="btn" onclick="showSection('books')">View Books</button>
+            <button class="btn" onclick="showSection('add')">Add Book</button>
+            <button class="btn" onclick="showSection('search')">Search</button>
+            <button class="btn" onclick="showSection('issue')">Issue Book</button>
+            <button class="btn" onclick="showSection('issued')">Issued Books</button>
+            <button class="btn" onclick="showSection('logs')">View Logs</button>
+        </nav>
+
+        <div id="message" class="message"></div>
+
+        <!-- View Books Section -->
+        <section id="books-section" class="section">
+            <h2>All Books</h2>
+            <div id="books-list" class="cards-grid"></div>
+        </section>
+
+        <!-- Add Book Section -->
+        <section id="add-section" class="section" style="display: none;">
+            <h2>Add New Book</h2>
+            <form id="add-book-form" class="form">
+                <input type="text" id="title" placeholder="Book Title" required>
+                <input type="text" id="author" placeholder="Author Name" required>
+                <input type="text" id="genre" placeholder="Genre (e.g., Fiction, Science)" required>
+                <input type="number" id="copies" placeholder="Number of Copies" value="1" min="1" required>
+                <button type="submit" class="btn">Add Book</button>
+            </form>
+        </section>
+
+        <!-- Search Section -->
+        <section id="search-section" class="section" style="display: none;">
+            <h2>Search Books</h2>
+            <div class="search-box">
+                <input type="text" id="search-query" placeholder="Enter search term...">
+                <select id="search-type">
+                    <option value="all">All Fields</option>
+                    <option value="title">Title</option>
+                    <option value="author">Author</option>
+                    <option value="genre">Genre</option>
+                </select>
+                <button class="btn" onclick="searchBooks()">Search</button>
+            </div>
+            <div id="search-results" class="cards-grid"></div>
+        </section>
+
+        <!-- Issue Book Section -->
+        <section id="issue-section" class="section" style="display: none;">
+            <h2>Issue Book</h2>
+            <form id="issue-book-form" class="form">
+                <select id="book-select" required>
+                    <option value="">-- Select Book --</option>
+                </select>
+                <input type="text" id="student-name" placeholder="Student Name" required>
+                <input type="number" id="days" placeholder="Number of Days" value="14" min="1" required>
+                <button type="submit" class="btn">Issue Book</button>
+            </form>
+        </section>
+
+        <!-- Issued Books Section -->
+        <section id="issued-section" class="section" style="display: none;">
+            <h2>Currently Issued Books</h2>
+            <div id="issued-list" class="cards-grid"></div>
+        </section>
+
+        <!-- Logs Section -->
+        <section id="logs-section" class="section" style="display: none;">
+            <h2>Action Logs</h2>
+            <div id="logs-container" class="logs-box"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
